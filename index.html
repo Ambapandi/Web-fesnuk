@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FB Video Downloader</title>
+<style>
+    body { font-family: Arial, sans-serif; background:#0d0d0d; color:#fff; text-align:center; padding:40px; }
+    h2 { margin-bottom:20px; }
+    input {
+        width:90%; padding:14px;
+        border-radius:10px; border:none; font-size:16px; margin-bottom:15px;
+    }
+    button {
+        padding:14px 28px; border:none; border-radius:10px;
+        background:#3b5998; color:#fff; font-size:16px; cursor:pointer;
+    }
+    #result { margin-top:25px; }
+    a.download {
+        display:inline-block; padding:14px 28px; margin-top:20px;
+        background:#28a745; color:white; text-decoration:none; border-radius:10px;
+    }
+</style>
+</head>
+<body>
+
+<h2>FB Video Downloader</h2>
+
+<input id="url" placeholder="Tempel link video Facebook...">
+<button onclick="downloadFB()">Ambil Video</button>
+
+<div id="result"></div>
+
+<script>
+function downloadFB() {
+    const link = document.getElementById("url").value;
+    if (!link) return alert("Isi link dulu, Rafandi.");
+
+    document.getElementById("result").innerHTML = "Mengambil data…";
+
+    const api = "https://fbdownloader.site/api?url=" + encodeURIComponent(link);
+
+    fetch(api)
+    .then(res => res.json())
+    .then(data => {
+        if (data.success && data.download) {
+            document.getElementById("result").innerHTML =
+                `<a class="download" href="${data.download}" target="_blank">Download Video</a>`;
+        } else {
+            document.getElementById("result").innerHTML = "Gagal mengambil link.";
+        }
+    })
+    .catch(() => {
+        document.getElementById("result").innerHTML = "Error koneksi.";
+    });
+}
+</script>
+
+</body>
+</html>
